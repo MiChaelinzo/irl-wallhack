@@ -95,12 +95,12 @@ Run the script as your normal user; it asks for sudo where needed. `install` run
 `python3 tools/build_demo.py` writes a static, simulated replay to `dist/` (needs numpy only). The recording is produced by the real Python pipeline (simulator and signal processing), one frame per WebSocket tick, and is deterministic. The page says it is a simulated replay: there is no WebSocket, it cannot read your WiFi and it is not live sensing. Heart rate in the demo is experimental and may show `--`. Preview locally with `python3 -m http.server -d dist`.
 
 ### Deploy to Vercel
-No Vercel account details are stored in the repo. Either way, Vercel reads `vercel.json`, which runs `pip install numpy && python3 tools/build_demo.py` and serves `dist/`.
+No Vercel account details are stored in the repo. Vercel reads `vercel.json`, creates an isolated Python virtual environment to install the pinned numpy used by `tools/build_demo.py`, then serves the generated `dist/` files. This is a static site, not a FastAPI deployment.
 
 **Dashboard import**
 1. Push this repo to your GitHub account.
 2. In Vercel choose Add New, Project, and import the repo.
-3. Set Framework Preset to Other. Leave build and output settings alone (they come from `vercel.json`).
+3. Set Framework Preset to **Other** (not FastAPI). If importing into an existing project, change its Framework Preset to Other and remove any dashboard-level build/install overrides so the checked-in `vercel.json` is used.
 4. Click Deploy.
 
 **CLI**
