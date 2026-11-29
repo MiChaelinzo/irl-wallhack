@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Vercel static demo deployment
+- fix: build the demo with numpy installed in an isolated temporary virtual environment, avoiding PEP 668 externally-managed Python install failures.
+- docs: explicitly require Vercel Framework Preset Other and no dashboard build/install overrides. The linked project currently uses FastAPI and errors because the static demo has no FastAPI entrypoint; a separate static project failed on system pip.
+- Verification: deployment failure modes confirmed from Vercel build logs; isolated build succeeds and `tests/test_demo_build.py` passes (13 tests). Live deployment remains blocked until the linked project preset changes from FastAPI to Other.
+
 ### Quick start: weakest-room repair
 - feat: Quick start now presents one model-tested `Fix my weakest room` action with the detected room and gaming grade, main cause, top recommendation, expected room and whole-floor effects, and an undoable `Apply and check again` button. Automatic reanalysis reports the room grade before and after and whether the original cause remains. A persistent, concise live region announces that outcome without making the full visual result a live region. The detailed room and diagnosis results remain below it. All values remain MODEL ESTIMATES; real screen-reader behavior is UNVERIFIED.
 - fix: homeowner-facing gaming summaries use the gaming grade instead of mixing an Excellent rating word with grade B, including the Score card and Wi-Fi assessment PDF. Streaming and video call words are unchanged. The before-and-after card compares gaming grades and uses a visible CSS and text connector instead of a symbol-font arrow.

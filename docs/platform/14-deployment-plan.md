@@ -6,7 +6,7 @@
 | Raspberry Pi 4, RSSI only | same app, `--no-browser`, optional systemd unit | PARTIALLY VERIFIED (scripts tested with `--dry-run`) |
 | Raspberry Pi 4, real CSI | `scripts/pi_setup.sh`, `docs/wallhack.service`, `docs/hardware.md` | UNVERIFIED on hardware |
 | LAN for a phone companion | `--lan`, QR pairing | PARTIALLY VERIFIED (unit tests, headless Chromium) |
-| Vercel static demo | `vercel.json`, `tools/build_demo.py` | build VERIFIED locally, deployment UNVERIFIED |
+| Vercel static demo | `vercel.json`, `tools/build_demo.py` | build VERIFIED locally; deployment currently BLOCKED by project settings/build environment (see below) |
 | Docker | none | DESIGN ONLY |
 
 ## Raspberry Pi
@@ -22,9 +22,9 @@ Start with `--lan`. The host prints a QR code (`GET /api/pair`, loopback only). 
 
 ## Vercel static demo
 
-1. Connect the repository; `vercel.json` already sets build command, output directory and headers.
-2. The build installs a pinned numpy only to generate the demo data; the deployed site is static files.
-3. After the first deployment, record the result in the README table (today UNVERIFIED) and check the CSP in the browser console.
+1. Connect the repository and set Vercel Framework Preset to **Other**, not FastAPI. For an existing project, remove dashboard-level build/install overrides; the repository's `vercel.json` sets the build command, output directory and headers.
+2. The build creates an isolated Python virtual environment and installs pinned numpy only to generate demo data; the deployed site is static files. This avoids PEP 668 errors from installing into Vercel's externally managed system Python.
+3. The linked `irl-wallhack` Vercel project currently has the FastAPI preset and fails because there is no FastAPI entrypoint; a separate `irl-wallhack1` static project failed because its build installed into system Python. Set the linked project preset to Other before retrying. After a successful deployment, record the result in the README table and check the CSP in the browser console.
 4. The demo cannot reach any API: `demo.js` maps `/api/*` to JSON files. The planner runs locally in the browser.
 
 ## Hosted demo checks and operations
