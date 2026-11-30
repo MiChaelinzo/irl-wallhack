@@ -1,4 +1,4 @@
-# irl-wallhack
+# irl-wallsense
 
 **See how WiFi moves through your home, on your own machine.** Wallhack is a local, offline dashboard with two halves:
 
