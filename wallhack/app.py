@@ -370,7 +370,7 @@ def create_app(config: Optional[Config] = None) -> FastAPI:
                 raise HTTPException(status_code=404, detail="dashboard not installed")
             return FileResponse(page)
 
-        for route, name in (("/mobile", "mobile.html"), ("/judge", "judge.html"), ("/planner", "planner.html")):
+        for route, name in (("/mobile", "mobile.html"), ("/judge", "judge.html"), ("/planner", "planner.html"), ("/crew", "crew.html")):
             def page_route(name=name):
                 page = STATIC / name
                 if not page.is_file():

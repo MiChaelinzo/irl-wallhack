@@ -59,6 +59,10 @@ Notes:
 - The static Vercel demo has no server: `demo.js` maps `/api/*` calls to JSON files built by `tools/build_demo.py`. The planner runs fully in the browser.
 - Extension points: a new propagation mode is registered with `register_mode` in `rfmodel.py` and mirrored in `rf-engine.js`; a new heat layer is a `planner_layers` entry plus a builder in `planner-heat.js`; a new material is a `materials` entry. See [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
+## Skeleton Crew mapping (implemented)
+
+The project demonstrates a small application skeleton through two independent domain pipelines rather than forcing both into one engine. Sensing uses replaceable collectors and the simulator, normalizes state in the runtime, and publishes REST/WebSocket contracts to the dashboard and mobile views. Planning accepts a browser-local floor plan, runs the deterministic RF model, validates project state, and renders its own editor and exports. Both use a plain same-origin web shell and keep domain logic outside presentation code. `/crew` is the in-app overview; `CONTRIBUTING.md` has the extension recipe.
+
 ## Sensing path (separate from the planner)
 
 `collectors/*` and `simulator.py` feed `runtime.py`, which runs `processing.py`, `insights.py`, `scores.py`, `history.py` and serves `/ws` plus REST routes to `app.js`, `panels.js`, `view3d.js`, `mobile.js`, `judge.js`.

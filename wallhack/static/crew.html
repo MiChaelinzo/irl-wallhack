@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One small, local-first foundation behind two practical Wi-Fi applications: room sensing and RF planning.">
+<title>Skeleton Crew | Wallhack</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/crew.css">
+</head>
+<body class="crew-page">
+<header>
+  <h1><span class="logo" aria-hidden="true"></span>Wallhack <span class="sub">Skeleton Crew</span></h1>
+  <nav class="nav" aria-label="Applications">
+    <a href="/crew" data-page="/crew" aria-current="page">Foundation</a>
+    <a href="/" data-page="/">Sensing</a>
+    <a href="/planner" data-page="/planner">RF planner</a>
+    <a href="/judge" data-page="/judge">Judge mode</a>
+  </nav>
+</header>
+<main class="crew-main">
+  <section class="crew-hero" aria-labelledby="crew-title">
+    <div class="crew-intro">
+      <p class="crew-eyebrow">SKELETON CREW <span> / </span> REFERENCE BUILD</p>
+      <h2 id="crew-title">One small foundation.<br>Two real applications.</h2>
+      <p class="crew-lede">Start with clear boundaries, not a giant framework. Wallhack keeps inputs, domain logic, data contracts and interfaces replaceable, then proves the pattern with two useful Wi-Fi tools.</p>
+      <div class="crew-actions">
+        <a class="crew-button primary" href="/" data-page="/">Open sensing dashboard <span aria-hidden="true">→</span></a>
+        <a class="crew-button" href="/planner" data-page="/planner">Open RF planner <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="crew-foundation" aria-label="The foundation in four replaceable layers">
+      <p class="crew-foundation-label">THE REUSABLE SHAPE</p>
+      <ol>
+        <li><span class="crew-layer-index">A</span><span><strong>Inputs</strong><small>adapters or simulator</small></span></li>
+        <li><span class="crew-layer-index">B</span><span><strong>Domain core</strong><small>deterministic, testable rules</small></span></li>
+        <li><span class="crew-layer-index">C</span><span><strong>Data contract</strong><small>small JSON boundaries</small></span></li>
+        <li><span class="crew-layer-index">D</span><span><strong>Focused interface</strong><small>one view per job</small></span></li>
+      </ol>
+      <p class="crew-foundation-foot"><span class="crew-live-dot" aria-hidden="true"></span>Same shape. Independent domain modules.</p>
+    </div>
+  </section>
+
+  <section class="crew-apps" aria-labelledby="apps-title">
+    <div class="crew-section-head">
+      <div><p class="crew-eyebrow">TWO PROOFS, NOT TWO MOCKUPS</p><h2 id="apps-title">Choose a job to solve</h2></div>
+      <p>Both applications run locally. The hosted dashboard is a labelled simulator replay; the planner is a browser-side model.</p>
+    </div>
+    <div class="crew-app-grid">
+      <article class="crew-app-card">
+        <a class="crew-image-link" href="/" data-page="/" aria-label="Open the Wi-Fi sensing dashboard">
+          <img class="crew-shot" src="/static/crew-dashboard.png" alt="Wallhack sensing dashboard in simulator replay, showing presence, experimental vitals and room activity">
+        </a>
+        <div class="crew-card-body">
+          <div class="crew-card-top"><span class="crew-app-type">APPLICATION 01</span><span class="crew-status">SIMULATED REPLAY</span></div>
+          <h3>Sense a space</h3>
+          <p>Adapters feed a local runtime that estimates presence and motion from signal changes. The dashboard, mobile companion and event timeline all use the same live data contract.</p>
+          <p class="crew-caption">The hosted demo replays generated data. It does not read your Wi-Fi.</p>
+          <a class="crew-text-link" href="/" data-page="/">Explore sensing <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="crew-app-card">
+        <a class="crew-image-link" href="/planner" data-page="/planner" aria-label="Open the Wi-Fi planning studio">
+          <img class="crew-shot" src="/static/crew-planner.png" alt="Wi-Fi planner showing a floor-plan recommendation, room grades and model estimates">
+        </a>
+        <div class="crew-card-body">
+          <div class="crew-card-top"><span class="crew-app-type">APPLICATION 02</span><span class="crew-status">MODEL ESTIMATE</span></div>
+          <h3>Plan a network</h3>
+          <p>A separate deterministic RF engine turns rooms, walls and access points into explainable coverage estimates. The browser editor stays private; no floor plan is uploaded.</p>
+          <p class="crew-caption">A planning model, not a measurement or a promise of real-world coverage.</p>
+          <a class="crew-text-link" href="/planner" data-page="/planner">Explore planning <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="crew-map" aria-labelledby="map-title">
+    <div class="crew-section-head">
+      <div><p class="crew-eyebrow">HOW TO EXTEND IT</p><h2 id="map-title">Keep the seams visible</h2></div>
+      <p>Swap an input, engine or view at its boundary. The two examples share a lightweight shell, not a forced one-size-fits-all model.</p>
+    </div>
+    <div class="crew-map-grid">
+      <div class="crew-map-row"><span class="crew-map-name">Sensing</span><code>collectors / simulator</code><span class="crew-map-arrow" aria-hidden="true">→</span><code>runtime + processing</code><span class="crew-map-arrow" aria-hidden="true">→</span><code>REST + WebSocket</code><span class="crew-map-arrow" aria-hidden="true">→</span><code>dashboard / mobile</code></div>
+      <div class="crew-map-row"><span class="crew-map-name">Planning</span><code>rooms + materials</code><span class="crew-map-arrow" aria-hidden="true">→</span><code>RF model + optimizer</code><span class="crew-map-arrow" aria-hidden="true">→</span><code>validated project state</code><span class="crew-map-arrow" aria-hidden="true">→</span><code>planner / exports</code></div>
+    </div>
+    <div class="crew-principles" aria-label="Foundation properties">
+      <span>Python reference model</span><span>Vanilla JavaScript</span><span>No frontend build step</span><span>Deterministic tests</span>
+    </div>
+  </section>
+  <footer class="crew-footer"><span>Wallhack · Skeleton Crew reference</span><a href="/judge" data-page="/judge">See what is built, experimental and unsupported</a></footer>
+</main>
+<script src="/static/common.js"></script>
+</body>
+</html>

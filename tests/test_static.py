@@ -49,10 +49,13 @@ JSON_SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
 
 def test_no_external_urls():
     for f in STATIC.iterdir():
+        if f.suffix.lower() not in {".html", ".js", ".css", ".json"}:
+            continue
         # The JSON Schema dialect identifier is a name, never fetched.
         text = f.read_text().replace(JSON_SCHEMA_DIALECT, "")
-        assert not re.search(r"https?://", text), f"external URL in {f.name}"
+        assert not re.search(r"https?://", text), f"external URL in {f}"
         assert "//cdn" not in text
+
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
@@ -133,6 +136,18 @@ def test_new_scripts_have_no_inline_handlers_or_scripts(client):
     assert not re.search(r"\son(click|load|change)=", html)
 
 
+def test_crew_page_explains_both_applications_and_loads_assets(client):
+    response = client.get("/crew")
+    assert response.status_code == 200
+    assert "One small foundation." in response.text
+    assert "Sense a space" in response.text and "Plan a network" in response.text
+    assert 'aria-current="page"' in response.text
+    assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", response.text)
+    for ref in re.findall(r'(?:src|href)="(/static/[^\"]+)"', response.text):
+        assert (STATIC / ref[len("/static/"):]).is_file(), ref
+        assert client.get(ref).status_code == 200, ref
+
+
 def test_mobile_and_judge_pages_served_without_inline_script(client):
     for path, ids in (("/mobile", ("mBadge", "mNotify", "mAlerts", "mEnv", "mSim")), ("/judge", ("jItems", "jVerified", "jUnverified", "jUnbuilt"))):
         html = client.get(path).text
@@ -148,6 +163,7 @@ def test_dashboard_has_pairing_card_and_nav(client):
     for element_id in ("pairShow", "pairQr", "pairUrl"):
         assert f'id="{element_id}"' in html
     assert 'src="/static/common.js"' in html and 'data-page="/judge"' in html and 'data-page="/mobile"' in html
+    assert 'data-page="/crew"' in html
     assert "--lan" in html and "Security." in html
 
 

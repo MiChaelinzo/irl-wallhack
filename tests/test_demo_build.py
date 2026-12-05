@@ -31,7 +31,7 @@ def test_two_builds_are_byte_identical(built):
 
 def test_expected_files(built):
     assert {p.name for p in (built / "a").iterdir()} == {
-        "index.html", "mobile.html", "judge.html", "style.css", "common.js", "view3d.js", "app.js", "demo.js", "twin.js",
+        "index.html", "mobile.html", "judge.html", "crew.html", "style.css", "crew.css", "crew-dashboard.png", "crew-planner.png", "common.js", "view3d.js", "app.js", "demo.js", "twin.js",
         "panels.js", "game.js", "mobile.js", "judge.js", "planner.html", "planner.js", "planner-state.js", "planner-editor.js",
         "planner-heat.js", "rf-engine.js", "rf-optimizer.js", "rf-insight.js", "rf-worker.js", "planner-panels.js", "planner-export.js", "planner-modes.js", "planner-quick.js", "planner-learn.js", "planner-3d.js", "rf-config.json", "scenarios.json", "learn-content.json", *build_demo.DATA_FILES}
 
@@ -135,8 +135,8 @@ def test_vercel_config():
     assert "dist/" in (ROOT / ".gitignore").read_text().split()
 
 
-def test_mobile_and_judge_pages_work_on_a_static_host(built):
-    for page in ("mobile.html", "judge.html"):
+def test_mobile_judge_and_crew_pages_work_on_a_static_host(built):
+    for page in ("mobile.html", "judge.html", "crew.html"):
         html = (built / "a" / page).read_text()
         assert not any(ref.startswith("/") for ref in asset_refs(html)), page
         assert html.index("demo.js") < html.index("common.js"), page
