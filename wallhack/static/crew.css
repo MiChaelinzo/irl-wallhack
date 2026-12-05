@@ -1,0 +1,70 @@
+.crew-page {
+  --crew-edge: color-mix(in srgb, var(--accent) 36%, var(--line));
+  background: var(--bg);
+}
+.crew-page::before, .crew-page #fx { display:none; }
+.crew-page header { padding-inline:clamp(16px, 4vw, 56px); }
+.crew-page .nav a { font-size:.875rem; }
+.crew-main { display:flex; flex-direction:column; gap:clamp(40px, 7vw, 88px); width:min(1180px, 100%); padding:clamp(28px, 6vw, 72px) clamp(16px, 4vw, 56px) 32px; }
+.crew-hero { display:flex; align-items:stretch; justify-content:space-between; gap:clamp(28px, 6vw, 72px); }
+.crew-intro { flex:1 1 55%; max-width:680px; padding:8px 0; }
+.crew-eyebrow { margin:0 0 14px; color:var(--accent); font-size:.875rem; font-weight:750; letter-spacing:.14em; }
+.crew-eyebrow span { color:var(--muted); padding-inline:5px; }
+.crew-intro h2 { margin:0; max-width:none; color:var(--fg); font-size:clamp(2.5rem, 4.2vw, 3.9rem); font-weight:680; letter-spacing:-.055em; line-height:1.02; text-transform:none; }
+.crew-lede { max-width:58ch; margin:22px 0 0; color:var(--muted); font-size:1.05rem; line-height:1.55; }
+.crew-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+.crew-button { display:inline-flex; align-items:center; justify-content:space-between; gap:22px; min-height:46px; padding:10px 15px; border:1px solid var(--line); border-radius:10px; background:var(--card-solid); color:var(--fg); font-weight:650; text-decoration:none; transition:border-color var(--ease), transform var(--ease), background var(--ease); }
+.crew-button.primary { border-color:var(--accent); color:var(--accent); }
+.crew-button:hover { border-color:var(--accent); transform:translateY(-2px); }
+.crew-button:focus-visible, .crew-text-link:focus-visible, .crew-image-link:focus-visible { outline:var(--ring); outline-offset:3px; }
+.crew-foundation { flex:0 1 390px; align-self:center; border:1px solid var(--crew-edge); border-radius:14px; background:var(--card); padding:20px 22px; box-shadow:var(--shadow); }
+.crew-foundation-label { margin:0 0 13px; color:var(--muted); font-size:.875rem; font-weight:700; letter-spacing:.13em; }
+.crew-foundation ol { display:flex; flex-direction:column; gap:0; list-style:none; margin:0; padding:0; }
+.crew-foundation li { display:flex; align-items:center; gap:14px; min-height:60px; border-top:1px solid var(--line); }
+.crew-layer-index { display:grid; flex:none; width:30px; height:30px; place-items:center; border:1px solid var(--crew-edge); border-radius:8px; color:var(--accent); font:700 .875rem/1 system-ui, sans-serif; }
+.crew-foundation li strong, .crew-foundation li small { display:block; }
+.crew-foundation li strong { font-size:.92rem; }
+.crew-foundation li small { margin-top:2px; color:var(--muted); font-size:.875rem; }
+.crew-foundation-foot { display:flex; align-items:center; gap:9px; margin:12px 0 0; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.875rem; }
+.crew-live-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); }
+.crew-section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:20px; }
+.crew-section-head h2 { margin:0; color:var(--fg); font-size:clamp(1.5rem, 3vw, 2.1rem); letter-spacing:-.035em; text-transform:none; }
+.crew-section-head > p { max-width:48ch; margin:0; color:var(--muted); line-height:1.55; }
+.crew-app-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+.crew-app-card { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--card); box-shadow:var(--shadow); }
+.crew-image-link { display:block; overflow:hidden; border-bottom:1px solid var(--line); background:var(--bg); }
+.crew-shot { display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover; object-position:top; transition:transform .35s ease; }
+.crew-image-link:hover .crew-shot { transform:scale(1.025); }
+.crew-card-body { padding:20px 22px 22px; }
+.crew-card-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+.crew-app-type { color:var(--muted); font-size:.875rem; font-weight:750; letter-spacing:.12em; }
+.crew-status { border:1px solid var(--crew-edge); border-radius:999px; padding:4px 9px; color:var(--accent); font-size:.875rem; font-weight:750; letter-spacing:.08em; }
+.crew-card-body h3 { margin:15px 0 8px; font-size:1.4rem; letter-spacing:-.025em; }
+.crew-card-body > p { margin:0; color:var(--muted); line-height:1.55; }
+.crew-card-body .crew-caption { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:.875rem; }
+.crew-text-link { display:inline-flex; align-items:center; gap:9px; margin-top:18px; color:var(--accent); font-weight:700; text-decoration:none; }
+.crew-text-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.crew-map-grid { overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+.crew-map-row { display:flex; align-items:center; gap:10px; padding:15px 18px; }
+.crew-map-row + .crew-map-row { border-top:1px solid var(--line); }
+.crew-map-name { flex:0 0 88px; color:var(--accent); font-size:.875rem; font-weight:750; }
+.crew-map-row code { padding:7px 9px; color:var(--fg); font-size:.875rem; white-space:nowrap; }
+.crew-map-arrow { color:var(--muted); }
+.crew-principles { display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+.crew-principles span { border:1px solid var(--line); border-radius:999px; padding:6px 11px; color:var(--muted); font-size:.875rem; }
+.crew-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.875rem; text-align:left; }
+.crew-footer a { color:var(--accent); }
+@media (max-width:760px) {
+  .crew-page header { align-items:flex-start; }
+  .crew-page .nav { flex-wrap:wrap; }
+  .crew-hero { flex-direction:column; }
+  .crew-foundation { flex-basis:auto; width:100%; }
+  .crew-section-head { align-items:flex-start; flex-direction:column; gap:9px; }
+  .crew-app-grid { grid-template-columns:1fr; }
+  .crew-map-row { align-items:flex-start; flex-wrap:wrap; }
+  .crew-map-name { flex-basis:100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .crew-button, .crew-shot { transition:none; }
+  .crew-button:hover, .crew-image-link:hover .crew-shot { transform:none; }
+}

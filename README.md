@@ -1,12 +1,26 @@
 # irl-wallhack
 
-**See how WiFi moves through your home, on your own machine.** Wallhack is a local, offline dashboard with two halves:
+**Skeleton Crew reference build: one small foundation, two practical Wi-Fi applications.** Wallhack is local-first and keeps its boundaries visible: input adapters, domain engines, explicit data contracts and focused interfaces.
 
-- **Sensing dashboard** (`/`): watches how your WiFi signal changes and estimates **presence, motion, activity, breathing rate, an experimental heart rate and a coarse zone**, with optional air-quality sensors. Without WiFi hardware it runs a clearly labelled simulator.
-- **RF planner and WiFi architect** (`/planner`): draw a floor plan with wall materials and thicknesses, drop access points and get a **model-based signal heat map** (a MODEL ESTIMATE, not a measurement), a letter grade, per-room gaming ratings, the best router spot, mesh and before/after comparisons, and PDF, PNG, CSV and JSON reports. Everything stays in your browser.
+- **Sense a space** (`/`): adapters or a labelled simulator feed a local runtime that estimates **presence, motion, activity, breathing rate, experimental heart rate and coarse zones**, with optional air-quality sensors.
+- **Plan a network** (`/planner`): draw a floor plan with wall materials and access points, then get a **model-based signal estimate**, room grades, router placement advice, mesh comparisons and PDF, PNG, CSV and JSON reports. Floor plans stay in the browser.
+- **Explore the skeleton** (`/crew`): see how the two apps use different domain modules while keeping the same lean shape. The hosted demo includes a deterministic replay and a browser-only planner.
 
 ![After applying Fix 1 (change the WiFi channel) the grade card shows grade C (76) to grade A (92), model estimate](docs/screenshot-planner-quick-fix.png)
 ![WiFi architect Quick start: pick a plan, press Analyse my WiFi, get a grade, per-room gaming ratings and the main cause (model estimate)](docs/screenshot-planner-quick.png)
+
+## Skeleton Crew: one pattern, two domains
+
+The foundation is intentionally a small set of seams, not a generic framework that dictates every feature. Inputs are replaceable, domain logic stays deterministic and testable, data crosses explicit boundaries, and each interface is built for one job. The sensing and planning engines remain separate on purpose; the shared structure makes each one easier to swap and verify.
+
+| Foundation seam | Sense a space | Plan a network |
+|---|---|---|
+| Input | `wallhack/collectors/` or the simulator | Floor plan, materials and access points |
+| Domain logic | `runtime.py`, `processing.py`, `insights.py` | `rfmodel.py` mirrored by `rf-engine.js` |
+| Contract | REST status plus WebSocket frames | Validated project state plus reproducible analysis |
+| Interface | Dashboard, mobile companion and timeline | Browser editor, heat map and exports |
+
+Open the `/crew` route for the visual tour. Extend a source at the collector boundary, or add a planning rule to the Python reference model and its tested browser mirror. The current folder map and extension steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Try it in a minute
 Needs Python 3.9+. No WiFi hardware or account is needed; after `make install` it runs offline.
@@ -15,12 +29,13 @@ Needs Python 3.9+. No WiFi hardware or account is needed; after `make install` i
 make install      # Windows: install.bat
 make run          # Windows: run.bat  (opens the dashboard at http://127.0.0.1:8000)
 ```
-Then open `/planner` for the RF planner, `/mobile` for the phone view and `/judge` for an honest list of what is built and what is not. To try it without the server, build the static simulated replay (needs numpy): `python3 tools/build_demo.py && python3 -m http.server -d dist` (details under [Hosted demo](#hosted-demo-vercel-or-any-static-host)).
+Then open `/crew` for the foundation tour, `/planner` for the RF planner, `/mobile` for the phone view and `/judge` for an honest list of what is built and what is not. To try it without the server, build the static simulated replay (needs numpy): `python3 tools/build_demo.py && python3 -m http.server -d dist` (details under [Hosted demo](#hosted-demo-vercel-or-any-static-host)).
 
 | Page | What you get | Honesty label on screen |
 |---|---|---|
 | `/` dashboard | presence, vitals, zones, 3D signal view, timeline, insights, router game | SIMULATED (simulator), EXPERIMENTAL (heart rate) |
 | `/planner` | Quick start (grade, rooms, best router spot), floor-plan editor, heat map layers, analytics, Score card, Assistant, Mesh, Time Machine, smart planner, 3D view, lessons, exports | MODEL ESTIMATE, not a measurement |
+| `/crew` | reusable seams and the two distinct reference applications | simulator replay and MODEL ESTIMATE labels |
 | `/mobile` | phone companion with occupancy, vitals and alerts | SIMULATED when simulated |
 | `/judge` | every capability with Built / Experimental / Future / Unsupported and its verification label | taken from the README table |
 

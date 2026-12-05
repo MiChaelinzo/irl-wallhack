@@ -51,6 +51,7 @@
   // Page links: the live server routes /mobile and /judge, the static demo serves plain files.
   api.href = function (h) {
     if (!DEMO()) { return h; }
+    if (h === "/crew") { return "crew.html"; }
     if (h === "/mobile") { return "mobile.html"; }
     if (h === "/judge") { return "judge.html"; }
     if (h === "/planner") { return "planner.html"; }

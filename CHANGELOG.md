@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Skeleton Crew two-application showcase
+- feat: add `/crew`, a responsive foundation tour with real dashboard and planner screenshots, clear simulation/model-estimate labels, and direct links to both applications.
+- feat: expose the reusable seams and extension recipe in the README and contributor guide; keep sensing and RF planning as distinct domain engines instead of claiming one shared algorithm.
+- fix: include the showcase and its assets in the deterministic static demo and map its route on live and static hosts.
+- Verification: VERIFIED by full pytest suite (867 passed, 3 skipped), focused static/demo suite (56 passed), and browser walkthrough of the foundation, sensing and planner routes at desktop and mobile viewports.
+
 ### Vercel static demo deployment
 - fix: build the demo with numpy installed in an isolated temporary virtual environment, avoiding PEP 668 externally-managed Python install failures.
 - docs: explicitly require Vercel Framework Preset Other and no dashboard build/install overrides. The linked project currently uses FastAPI and errors because the static demo has no FastAPI entrypoint; a separate static project failed on system pip.
